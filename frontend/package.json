@@ -1,0 +1,10 @@
+{
+  "name": "fairhire-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static frontend for FairHire - Resume Bias Auditor",
+  "scripts": {
+    "start": "python -m http.server 5500"
+  }
+}
+

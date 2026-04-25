@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairHire - Resume Bias Auditor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero card">
+      <h1>FairHire</h1>
+      <p>Detect and Fix Bias in Hiring Decisions</p>
+    </header>
+
+    <section class="card">
+      <h2>Upload Dataset</h2>
+      <p class="muted">CSV columns: <code>name, gender, college_tier, experience, selected</code></p>
+      <div class="upload-grid">
+        <div>
+          <label for="datasetFile">Dataset File (CSV only)</label>
+          <input id="datasetFile" type="file" accept=".csv,text/csv" />
+        </div>
+        <div>
+          <label for="apiBaseUrl">API Base URL</label>
+          <input id="apiBaseUrl" type="text" value="" placeholder="Same origin (recommended)" />
+        </div>
+      </div>
+      <button id="analyzeBtn" class="btn-primary">Analyze Dataset</button>
+      <p id="uploadStatus" class="status muted">No dataset uploaded yet.</p>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <h2>Bias Dashboard</h2>
+      <div class="dashboard-grid">
+        <article class="card">
+          <h3>Selection Rate by Gender</h3>
+          <canvas id="genderChart" height="190"></canvas>
+        </article>
+
+        <article class="card">
+          <h3>Selection Rate by College Tier</h3>
+          <canvas id="tierChart" height="190"></canvas>
+        </article>
+
+        <article class="card">
+          <h3>Bias Alert</h3>
+          <p id="biasAlert" class="alert warning">Upload a dataset to detect bias patterns.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="simulationSection" class="card hidden">
+      <h2>Test Fairness with Simulation</h2>
+      <div class="form-grid">
+        <div>
+          <label for="simName">Name</label>
+          <input id="simName" type="text" placeholder="Rahul Sharma" />
+        </div>
+        <div>
+          <label for="simGender">Gender</label>
+          <select id="simGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label for="simTier">College Tier</label>
+          <select id="simTier">
+            <option value="1">Tier 1</option>
+            <option value="2">Tier 2</option>
+            <option value="3">Tier 3</option>
+          </select>
+        </div>
+        <div>
+          <label for="simExperience">Experience (years)</label>
+          <input id="simExperience" type="number" min="0" value="3" />
+        </div>
+      </div>
+      <button id="simulateBtn" class="btn-primary">Run Simulation</button>
+
+      <div id="simulationResults" class="hidden">
+        <h3>Simulation Results</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="simulationTableBody"></tbody>
+        </table>
+        <p id="simulationAlert" class="alert"></p>
+      </div>
+    </section>
+
+    <section id="suggestionsSection" class="card hidden">
+      <h2>Fix Suggestions</h2>
+      <ul id="suggestionsList"></ul>
+    </section>
+  </div>
+</body>
+</html>
+
