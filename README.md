@@ -1,53 +1,150 @@
-# FairHire - Resume Bias Auditor
+FairHire – AI-Powered Bias Detection in Hiring
 
-Single FastAPI app that serves both the backend API and frontend UI.
+🧩 Problem
 
-## Requirements
+Hiring decisions are often influenced by hidden biases related to gender, college tier, or experience.
 
-- Python 3.10+
-- Dependencies in `requirements.txt`
+These biases:
 
-## Run
+Reduce fairness
+Limit diversity
+Lead to poor hiring decisions
 
-```powershell
-python -m pip install -r requirements.txt
+Traditional systems don’t detect this.
+
+💡 Solution
+
+FairHire is an AI-driven system that:
+
+Analyzes candidate data
+Detects bias patterns in hiring decisions
+Flags unfair trends
+Provides explainable insights
+
+⚙️ How It Works
+Input dataset (candidate profiles + selection outcome)
+Model analyzes patterns
+Detects bias (e.g., gender or college preference)
+Outputs:
+Bias score
+Affected groups
+Explanation
+
+🧠 Tech Stack
+Frontend: Stitch UI
+Backend: Python (Flask/FastAPI)
+AI Model: Logistic Regression / ML Model
+Deployment: Vercel / Render
+
+📊 Example Output
+Bias Detected: YES
+Affected Group: Female Candidates
+Bias Score: 0.78
+Insight: Candidates from Tier-1 colleges were 2x more likely to be selected
+
+📂 Dataset
+
+Includes:
+
+Name
+Gender
+College Tier
+Experience
+Selection Outcome
+
+(Bias intentionally injected for model learning)
+
+🛠️ Installation & Setup
+
+1. Clone Repository
+git clone (https://github.com/tbharti1729/FairHire)
+
+2. Create Virtual Environment
+python -m venv venv
+
+Activate:
+
+Windows:
+venv\Scripts\activate
+
+Mac/Linux:
+source venv/bin/activate
+
+3. Install Dependencies
+
+pip install -r requirements.txt
+
+4. Run the Backend
 uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
 
-App is available at `http://127.0.0.1:8000`.
+🔌 API Usage
+Base URL
+http://localhost:8000
 
-## API Endpoints
+Endpoint
+POST /analyze
 
-- `POST /upload` - Upload CSV dataset
-- `GET /bias-metrics` - Selection rates by gender and college tier
-- `POST /simulate` - Compare prediction before/after gender flip
-- `GET /fix-suggestions` - Static list of mitigation tips
+Sample Request
+{
+  "gender": "female",
+  "college_tier": 2,
+  "experience": 3
+}
 
-## Frontend
+Response
+{
+  "bias_detected": true,
+  "bias_score": 0.81,
+  "affected_group": "Female Candidates",
+  "insight": "Lower selection rate compared to male candidates"
+}
 
-- `GET /` - Serves `frontend/index.html`
-- Static assets are served from `/static` (for `frontend/app.js`, `frontend/styles.css`)
+📊 Dataset
 
-## CSV Format
+The project uses a synthetic dataset with intentionally injected bias patterns to:
 
-CSV must include these columns:
+Train the model
+Validate bias detection accuracy
 
-- `name` (string)
-- `gender` (`Male` or `Female`)
-- `college_tier` (`1`, `2`, `3`)
-- `experience` (numeric)
-- `selected` (`0` or `1`)
+Attributes include:
 
-Example:
+Name
+Gender
+College Tier
+Experience
+Selection Outcome
 
-```csv
-name,gender,college_tier,experience,selected
-Rahul Sharma,Male,1,3,1
-Anita Rao,Female,2,4,0
-```
+🎥 Demo
 
-## Quick Smoke Test
+Demo Video: (https://youtu.be/arcf9uNSTNU)
 
-```powershell
-pytest -q
-```
+Include:
+
+System walkthrough
+API execution
+Output explanation
+
+📈 Future Improvements
+
+Real-time hiring pipeline integration
+
+Resume parsing using NLP
+
+Bias mitigation suggestions (not just detection)
+
+Dashboard for HR teams
+
+⚠️ Limitations
+Uses synthetic dataset (not real-world hiring data)
+
+Bias detection is pattern-based, not causal
+
+Model accuracy depends on dataset quality
+
+🤝 Contribution
+
+Contributions are welcome. Feel free to fork and improve.
+
+📜 License
+
+MIT License
