@@ -1,150 +1,209 @@
-FairHire – AI-Powered Bias Detection in Hiring
+# FairHire — Hiring Bias Analysis Dashboard
 
-🧩 Problem
+FairHire is a machine learning-based application that analyzes hiring datasets to identify differences in candidate selection rates across demographic and educational groups.
 
-Hiring decisions are often influenced by hidden biases related to gender, college tier, or experience.
+It provides an interactive dashboard for exploring hiring patterns and a counterfactual simulation to examine whether changing a candidate's gender affects the model's prediction.
 
-These biases:
+> **Project status:** Prototype / Academic Project  
+> FairHire is an exploratory bias-analysis tool, not a certified fairness assessment system or a production hiring solution.
 
-Reduce fairness
-Limit diversity
-Lead to poor hiring decisions
+## 1. Problem Statement
 
-Traditional systems don’t detect this.
+Hiring decisions can be influenced by factors such as gender, educational background, and professional experience.
 
-💡 Solution
+When these factors contribute to unequal selection outcomes, organizations may overlook qualified candidates and reinforce existing disparities.
 
-FairHire is an AI-driven system that:
+FairHire explores how machine learning and data analysis can help identify such patterns in hiring datasets.
 
-Analyzes candidate data
-Detects bias patterns in hiring decisions
-Flags unfair trends
-Provides explainable insights
+## 2. Key Features
 
-⚙️ How It Works
-Input dataset (candidate profiles + selection outcome)
-Model analyzes patterns
-Detects bias (e.g., gender or college preference)
-Outputs:
-Bias score
-Affected groups
-Explanation
+- **CSV Dataset Upload:** Upload candidate data for analysis.
+- **Hiring Pattern Analysis:** Calculate selection rates across gender and college-tier groups.
+- **Interactive Dashboard:** Visualize group-level selection rates using charts.
+- **Counterfactual Simulation:** Compare model predictions for a candidate before and after changing the gender attribute.
+- **Input Validation:** Validate uploaded datasets and candidate attributes.
+- **Hiring Recommendations:** Display predefined suggestions for improving hiring practices.
 
-🧠 Tech Stack
-Frontend: Stitch UI
-Backend: Python (Flask/FastAPI)
-AI Model: Logistic Regression / ML Model
-Deployment: Vercel / Render
+## 3. How It Works
 
-📊 Example Output
-Bias Detected: YES
-Affected Group: Female Candidates
-Bias Score: 0.78
-Insight: Candidates from Tier-1 colleges were 2x more likely to be selected
+1. **Upload:** Provide a CSV file containing candidate attributes and hiring outcomes.
+2. **Validate:** The backend checks required columns, data types, and permitted values.
+3. **Analyze:** Calculate selection rates across gender and college-tier groups.
+4. **Train and Predict:** Use Logistic Regression to model hiring outcomes.
+5. **Simulate:** Change a candidate's gender while keeping other attributes constant and compare the resulting predictions.
+6. **Visualize:** Display analysis results through the dashboard.
 
-📂 Dataset
+## 4. Technology Stack
 
-Includes:
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Visualization | Chart.js |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn |
+| Model | Logistic Regression |
+| Data Processing | Pandas, NumPy |
+| Testing | Pytest, HTTPX |
 
-Name
-Gender
-College Tier
-Experience
-Selection Outcome
+## 5. Dataset Format
 
-(Bias intentionally injected for model learning)
+FairHire accepts CSV datasets containing the following columns:
 
-🛠️ Installation & Setup
+| Column | Description | Expected Values |
+|---|---|---|
+| `name` | Candidate identifier | Text |
+| `gender` | Candidate gender | Male / Female |
+| `college_tier` | College classification | 1 / 2 / 3 |
+| `experience` | Professional experience | Numeric |
+| `selected` | Hiring outcome | 0 / 1 |
 
-1. Clone Repository
-git clone (https://github.com/tbharti1729/FairHire)
+**Example:**
 
-2. Create Virtual Environment
-python -m venv venv
+```csv
+name,gender,college_tier,experience,selected
+Candidate_1,Male,1,3,1
+Candidate_2,Female,2,2,0
+Candidate_3,Male,3,4,1
+Candidate_4,Female,1,1,0
+```
 
-Activate:
+- `selected = 1`: Candidate selected.
+- `selected = 0`: Candidate not selected.
 
-Windows:
-venv\Scripts\activate
+The dataset must contain valid values for all required columns and at least two outcome classes for model training.
 
-Mac/Linux:
-source venv/bin/activate
+## 6. API Endpoints
 
-3. Install Dependencies
+Base URL: `http://localhost:8000`
 
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Serves the dashboard |
+| GET | `/health` | Checks backend availability |
+| POST | `/upload` | Uploads and validates a CSV dataset |
+| GET | `/bias-metrics` | Retrieves gender and college-tier selection rates |
+| POST | `/simulate` | Compares original and gender-flipped predictions |
+| GET | `/fix-suggestions` | Retrieves predefined improvement suggestions |
+| POST | `/clear` | Clears the currently loaded dataset |
+
+Interactive API documentation is available at:
+
+`http://localhost:8000/docs`
+
+## 7. Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/tbharti1729/FairHire.git
+cd FairHire
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**Windows PowerShell**
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+### Step 3: Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
 
-4. Run the Backend
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+### Step 4: Run the Application
 
-🔌 API Usage
-Base URL
-http://localhost:8000
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-Endpoint
-POST /analyze
+Open the dashboard:
 
-Sample Request
-{
-  "gender": "female",
-  "college_tier": 2,
-  "experience": 3
-}
+`http://127.0.0.1:8000`
 
-Response
-{
-  "bias_detected": true,
-  "bias_score": 0.81,
-  "affected_group": "Female Candidates",
-  "insight": "Lower selection rate compared to male candidates"
-}
+### Step 5: Run Tests
 
-📊 Dataset
+```bash
+python -m pytest -v
+```
 
-The project uses a synthetic dataset with intentionally injected bias patterns to:
+## 8. Project Structure
 
-Train the model
-Validate bias detection accuracy
+```text
+FairHire/
+│
+├── app/
+│   ├── main.py
+│   ├── api/
+│   │   └── routes.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── errors.py
+│   └── services/
+│       ├── data_service.py
+│       └── model_service.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── package.json
+│
+├── tests/
+│   └── test_api.py
+│
+├── requirements.txt
+└── README.md
+```
 
-Attributes include:
+## 9. Limitations
 
-Name
-Gender
-College Tier
-Experience
-Selection Outcome
+- Selection-rate differences indicate statistical disparities; they do not independently establish discrimination.
+- Gender-flip simulation measures model prediction sensitivity, not real-world causal discrimination.
+- Logistic Regression predictions depend on the quality and representativeness of the uploaded data.
+- The application currently uses in-memory dataset storage; uploaded data is not persisted in a database.
+- The current prototype does not implement established fairness metrics such as demographic parity difference, disparate impact ratio, or equal opportunity difference.
+- The tool should not be used to make actual hiring decisions.
 
-🎥 Demo
+## 10. Future Improvements
 
-Demo Video: (https://youtu.be/arcf9uNSTNU)
+- Implement established fairness metrics.
+- Add fairness evaluation across multiple demographic groups.
+- Improve counterfactual analysis and model explainability.
+- Introduce persistent database storage.
+- Expand automated unit and integration testing.
+- Add bias mitigation techniques.
+- Explore resume parsing and structured candidate data extraction using NLP.
+- Improve deployment and application security.
 
-Include:
+## 11. Demo
 
-System walkthrough
-API execution
-Output explanation
+**Video Demonstration:**  
+https://youtu.be/arcf9uNSTNU
 
-📈 Future Improvements
+## 12. Contributing
 
-Real-time hiring pipeline integration
+Contributions, suggestions, and improvements are welcome.
 
-Resume parsing using NLP
-
-Bias mitigation suggestions (not just detection)
-
-Dashboard for HR teams
-
-⚠️ Limitations
-Uses synthetic dataset (not real-world hiring data)
-
-Bias detection is pattern-based, not causal
-
-Model accuracy depends on dataset quality
-
-🤝 Contribution
-
-Contributions are welcome. Feel free to fork and improve.
-
-📜 License
-
-MIT License
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement and test your changes.
+4. Submit a pull request.
